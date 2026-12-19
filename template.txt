@@ -1,0 +1,10 @@
+@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+set "PATCH_FILE=%~f0"
+echo Installing Chinese patch...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $p=Join-Path $env:TEMP ([guid]::NewGuid().ToString()); [void][IO.Directory]::CreateDirectory($p); $zip=Join-Path $p 'src.zip'; $data=[IO.File]::ReadAllLines($env:PATCH_FILE); [IO.File]::WriteAllBytes($zip,[Convert]::FromBase64String($data[-1])); Expand-Archive -LiteralPath $zip -DestinationPath $p -Force; & (Join-Path $p 'setup.ps1')"
+set "result=%errorlevel%"
+if "%result%"=="0" echo OK - CN-Patch\Play-CN.bat
+if not defined PATCH_TEST pause
+exit /b %result%

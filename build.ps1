@@ -1,0 +1,9 @@
+$ErrorActionPreference='Stop'
+$zip=Join-Path $env:TEMP ([guid]::NewGuid().ToString()+'.zip')
+$files=Get-ChildItem -LiteralPath "$PSScriptRoot\src" -File
+foreach($f in $files){if($f.Extension -notin '.js','.gd','.ps1','.json'){throw $f.Name}}
+Compress-Archive -LiteralPath $files.FullName -DestinationPath $zip
+$data=[Convert]::ToBase64String([IO.File]::ReadAllBytes($zip))
+$template=[IO.File]::ReadAllText("$PSScriptRoot\template.txt").TrimEnd() -replace '\r?\n',"`r`n"
+[IO.File]::WriteAllText("$PSScriptRoot\ModificationApp-ZH-CN.bat",$template+"`r`n"+$data,[Text.Encoding]::ASCII)
+

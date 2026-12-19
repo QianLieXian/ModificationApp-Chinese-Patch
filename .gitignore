@@ -1,0 +1,10 @@
+*.bat
+*.exe
+*.apk
+*.pck
+*.p12
+*.p12.txt
+*.jks
+*.keystore
+CN-Patch/
+CN-build-*/
